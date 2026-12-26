@@ -1,5 +1,7 @@
+from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import viewsets, status
 from rest_framework.decorators import action
+from rest_framework.filters import SearchFilter
 from rest_framework.permissions import IsAuthenticatedOrReadOnly
 from rest_framework.response import Response
 from .models import StudentProfile, InternshipRequest
@@ -16,6 +18,9 @@ class InternshipRequestViewSet(viewsets.ModelViewSet):
     queryset = InternshipRequest.objects.select_related('student__user').order_by('id')
     serializer_class = InternshipRequestSerializer
     permission_classes = [IsAuthenticatedOrReadOnly]
+    filter_backends = [DjangoFilterBackend, SearchFilter]
+    filterset_fields = ['status']          # ?status=APPROVED
+    search_fields = ['company_name']       # ?search=TechCorp
 
     @action(detail=True, methods=['post'], url_path='approve')
     def approve_request(self, request, pk=None):
