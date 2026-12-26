@@ -1,7 +1,11 @@
-from django.urls import path
-from .views import InternshipRequestViewSet
+from django.urls import path, include
+from rest_framework.routers import DefaultRouter
+from .views import StudentProfileViewSet, InternshipRequestViewSet
 
-# Temporary manual mapping; replaced by DefaultRouter in Part 4.
+router = DefaultRouter()
+router.register(r'students', StudentProfileViewSet, basename='student')
+router.register(r'requests', InternshipRequestViewSet, basename='internship-request')
+
 urlpatterns = [
-    path('api/v1/requests/', InternshipRequestViewSet.as_view({'get': 'list', 'post': 'create'})),
+    path('api/v1/', include(router.urls)),
 ]
