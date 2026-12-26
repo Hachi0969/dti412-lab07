@@ -1,0 +1,271 @@
+{
+  "info": {
+    "name": "DTI412 Lab 07",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1 POST create (201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8000/api/v1/requests/",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"student\": 1,\n  \"company_name\": \"TechCorp\",\n  \"position\": \"Backend Intern\",\n  \"start_date\": \"2027-06-01\",\n  \"end_date\": \"2027-08-31\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "student1",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Student@12345",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "2 POST bad dates (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8000/api/v1/requests/",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"student\": 1,\n  \"company_name\": \"TechCorp\",\n  \"position\": \"Backend Intern\",\n  \"start_date\": \"2027-06-01\",\n  \"end_date\": \"2027-05-01\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "student1",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Student@12345",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "3 POST approve (200)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "http://127.0.0.1:8000/api/v1/requests/4/approve/",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "lecturer1",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Lecturer@12345",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "4 GET list",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://127.0.0.1:8000/api/v1/requests/",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "student1",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Student@12345",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "5 GET detail",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://127.0.0.1:8000/api/v1/requests/4/",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "student1",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Student@12345",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "6 PUT full update",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8000/api/v1/requests/4/",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"student\": 1,\n  \"company_name\": \"TechCorp\",\n  \"position\": \"DevOps Intern\",\n  \"start_date\": \"2027-06-01\",\n  \"end_date\": \"2027-08-31\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "student1",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Student@12345",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "7 PATCH partial update",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8000/api/v1/requests/4/",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"position\": \"QA Intern\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "student1",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Student@12345",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "8 GET filter and search",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://127.0.0.1:8000/api/v1/requests/?status=APPROVED&search=TechCorp",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "student1",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Student@12345",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "9 DELETE (204)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "http://127.0.0.1:8000/api/v1/requests/4/",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "student1",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Student@12345",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
