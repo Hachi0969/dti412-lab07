@@ -1,14 +1,55 @@
+from django.contrib.auth import get_user_model
 from rest_framework import serializers
-from .models import InternshipRequest
+from .models import StudentProfile, InternshipRequest
+
+
+class StudentProfileSerializer(serializers.ModelSerializer):
+    full_name = serializers.CharField(source='user.get_full_name', read_only=True)
+    email = serializers.EmailField(source='user.email', read_only=True)
+    # Owner of the profile. Optional: defaults to the logged-in user.
+    user = serializers.PrimaryKeyRelatedField(
+        queryset=get_user_model().objects.all(), required=False, write_only=True)
+
+    class Meta:
+        model = StudentProfile
+        fields = ['id', 'user', 'student_id', 'full_name', 'email', 'gpa', 'major']
+
+    def validate_gpa(self, value):
+        if value < 2.00:
+            raise serializers.ValidationError("GPA must be at least 2.00 to apply for an internship.")
+        return value
+
+    def validate(self, data):
+        if self.parent is not None:  # nested inside another serializer
+            return data
+        if self.instance is not None:
+            data.pop('user', None)  # a profile never changes owner
+            return data
+        user = data.get('user') or self.context['request'].user
+        if StudentProfile.objects.filter(user=user).exists():
+            raise serializers.ValidationError({"user": "This user already has a student profile."})
+        data['user'] = user
+        return data
 
 
 class InternshipRequestSerializer(serializers.ModelSerializer):
-    student_username = serializers.ReadOnlyField(source='student.user.username')
+    student_detail = StudentProfileSerializer(source='student', read_only=True)
 
     class Meta:
         model = InternshipRequest
-        fields = ['id', 'student', 'student_username', 'company_name', 'position',
-                  'start_date', 'end_date', 'status', 'created_at']
-        # 'student' is read-only: the view sets it from request.user, so clients
-        # do not have to (and cannot) send it in the JSON payload.
-        read_only_fields = ['id', 'student', 'status', 'created_at']
+        fields = [
+            'id', 'student', 'student_detail', 'company_name',
+            'position', 'start_date', 'end_date', 'status', 'created_at'
+        ]
+        read_only_fields = ['status', 'created_at']
+
+    def validate(self, data):
+        # On PATCH only some fields are sent, so fall back to the stored values.
+        start_date = data.get('start_date', getattr(self.instance, 'start_date', None))
+        end_date = data.get('end_date', getattr(self.instance, 'end_date', None))
+
+        if start_date and end_date and end_date <= start_date:
+            raise serializers.ValidationError({
+                "end_date": "End date must be strictly after the start date."
+            })
+        return data
