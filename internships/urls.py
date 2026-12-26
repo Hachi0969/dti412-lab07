@@ -1,9 +1,7 @@
 from django.urls import path
-from .views import InternshipRequestListCreateView, InternshipRequestDetailView
+from .views import InternshipRequestViewSet
 
+# Temporary manual mapping; replaced by DefaultRouter in Part 4.
 urlpatterns = [
-    path('api/v1/internships/', InternshipRequestListCreateView.as_view(),
-         name='internship-list-create'),
-    path('api/v1/internships/<int:pk>/', InternshipRequestDetailView.as_view(),
-         name='internship-detail'),
+    path('api/v1/requests/', InternshipRequestViewSet.as_view({'get': 'list', 'post': 'create'})),
 ]
