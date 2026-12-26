@@ -11,7 +11,7 @@ class InternshipRequestListCreateView(generics.ListCreateAPIView):
     permission_classes = [IsAuthenticatedOrReadOnly]
 
     def perform_create(self, serializer):
-        serializer.save(student=self.request.user)
+        serializer.save(student=self.request.user.student_profile)
 
 
 # GET detail, PUT full update, PATCH partial update, DELETE item

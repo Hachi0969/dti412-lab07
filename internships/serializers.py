@@ -3,7 +3,7 @@ from .models import InternshipRequest
 
 
 class InternshipRequestSerializer(serializers.ModelSerializer):
-    student_username = serializers.ReadOnlyField(source='student.username')
+    student_username = serializers.ReadOnlyField(source='student.user.username')
 
     class Meta:
         model = InternshipRequest
